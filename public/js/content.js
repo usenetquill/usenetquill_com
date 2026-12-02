@@ -24,6 +24,7 @@ window.NQ_CONTENT = {
   },
 
   changelog: [
+    ['1.3.1', '2026-12-02', 'Links and corrections', ['Source code on GitHub under the MIT licence.', 'Links to X, GitHub and the explorer.', 'The payment diagram on the home page now shows how vouchers work.']],
     ['1.3.0', '2026-12-01', 'Fixes after a full review', ['Agents outside the browser: authorise any agent address, and call the API from Node or another website.', 'The SDK has a price limit and works in Node.', 'Vouchers can be downloaded.', 'Withdrawals: finalize opens when it is ready, and replacing a pending one asks first.', 'The wallet reconnects after a reload and the network is checked before each transaction.', 'Fixed a bad request that could stop the server.']],
     ['1.2.0', '2026-12-01', 'Seller APIs and account security', ['Sellers can connect their own API.', 'Agent keys can be revoked in the dashboard.', 'Login limits, change password and delete account.', 'The status page runs real checks.']],
     ['1.1.0', '2026-12-01', 'Netquill APIs', ['Four paid Elysium data APIs: gas, address, token and transaction.']],

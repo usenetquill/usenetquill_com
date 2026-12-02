@@ -93,7 +93,11 @@
           <p class="lead">Netquill is a new project. The first version of the vault contract was deployed on Elysium on 1 December 2026. It has not been audited.</p></section>
         <section class="block"><div class="grid g2">
           <div class="card"><h3>Vault contract</h3><p class="mono" style="word-break:break-all">0x998623e312a8ED971A21FB06d5eFe93AD975c923</p></div>
-          <div class="card"><h3>Owner (2-of-2 Safe)</h3><p class="mono" style="word-break:break-all">0xF4932AB0A5b0C19DD75da1049194522974EE9A22</p></div></div></section>`);
+          <div class="card"><h3>Owner (2-of-2 Safe)</h3><p class="mono" style="word-break:break-all">0xF4932AB0A5b0C19DD75da1049194522974EE9A22</p></div></div></section>
+        <section class="block"><div class="grid g3">
+          <a class="card" href="https://elysium.kinetiq.xyz/address/0x998623e312a8ED971A21FB06d5eFe93AD975c923" target="_blank" rel="noopener"><h3>Explorer</h3><p>Deposits, withdrawals and settlements of the vault on Elysium.</p><span class="more">Open →</span></a>
+          <a class="card" href="https://github.com/usenetquill/usenetquill_com" target="_blank" rel="noopener"><h3>Source code</h3><p>Website, server, SDK and contract, MIT licence.</p><span class="more">GitHub →</span></a>
+          <a class="card" href="https://x.com/usenetquill" target="_blank" rel="noopener"><h3>News</h3><p>Updates and announcements.</p><span class="more">@usenetquill on X →</span></a></div></section>`);
     },
     changelog() {
       setTitle('Changelog');

@@ -25,21 +25,21 @@
       { f: 0, t: 1, l: 'GET /resource', c: 'The agent calls a paid API with a normal HTTP request.' },
       { f: 1, t: 0, l: '402 Payment Required', c: 'The API replies with the price instead of the data.' },
       { f: 0, t: 1, l: 'Retry with a signed transfer', c: 'The agent signs a token transfer and sends the request again.' },
-      { f: 1, t: 3, l: 'Broadcast the transfer on-chain', c: 'The API has to submit that transfer on-chain before it can respond.' },
+      { f: 1, t: 3, l: 'Broadcast the transfer on-chain', c: 'The API, or a facilitator it uses, submits that transfer on-chain before it responds.' },
       { f: 3, t: 1, l: 'Wait for confirmation', c: 'It waits for the block to confirm. That takes seconds and costs gas.', dashed: 1 },
       { f: 1, t: 0, l: '200 OK', c: 'After that, the agent gets its response.' },
-      { note: '× 55 calls this cycle → 55 on-chain transactions', c: 'This happens on every request. 55 requests means 55 transactions and 55 gas fees.' }
+      { note: '× 55 calls → 55 on-chain transactions', c: 'This happens on every request. 55 requests means 55 transactions and 55 gas fees.' }
     ],
     vx: [
       { f: 0, t: 1, l: 'GET /resource', c: 'The agent calls a paid API with a normal HTTP request.' },
       { f: 1, t: 0, l: '402 Payment Required', c: 'The API replies with the price, same as before.' },
-      { f: 0, t: 1, l: 'Retry with a signed guarantee', c: 'The agent signs a guarantee backed by its collateral. No transfer is made yet.' },
-      { f: 1, t: 2, l: 'Verify the guarantee', c: 'The API asks Netquill to check the signature and the available collateral.' },
-      { f: 2, t: 1, l: 'Signed certificate', c: 'Netquill replies in milliseconds with a signed certificate.' },
-      { f: 1, t: 0, l: '200 OK', c: 'The agent gets its response right away. Nothing has been written on-chain.' },
-      { note: '× 55 calls this cycle → nothing on-chain', c: 'After 55 requests, there are still no on-chain transactions.' },
-      { self: 2, l: 'Cycle closes, balances net', c: 'When the cycle ends, all guarantees are added up into one balance per party.' },
-      { f: 2, t: 3, l: 'One net settlement on-chain', c: 'That balance is settled with one on-chain transaction instead of 55.' }
+      { f: 0, t: 1, l: 'Retry with a signed voucher', c: 'The agent signs a voucher for the new running total it owes this seller. No transfer is made.' },
+      { f: 1, t: 2, l: 'Check the voucher', c: 'Netquill checks the signature, the agent key and the payer’s available collateral in the vault.' },
+      { f: 2, t: 1, l: 'Voucher accepted', c: 'Netquill records the voucher. It replaces the previous one for this seller.' },
+      { f: 1, t: 0, l: '200 OK', c: 'The agent gets its response. Nothing has been written on-chain.' },
+      { note: '× 55 calls → nothing on-chain', c: 'After 55 requests there are still no on-chain transactions, only one latest voucher per seller.' },
+      { self: 2, l: 'Net both directions', c: 'If the seller also owes the payer, the two totals cancel out and only the difference is left.' },
+      { f: 2, t: 3, l: 'One settlement on-chain', c: 'Anyone with the voucher settles it with one transaction instead of 55. The vault pays the seller.' }
     ]
   };
   const rowsEl = $('#dgRows'), countEl = $('#dgCount'), capEl = $('#dgCap'), numEl = $('#dgNum'), statsEl = $('#stats');

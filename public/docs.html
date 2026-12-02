@@ -72,10 +72,11 @@ const Netquill = require("./netquill.cjs");
     <section id="withdrawals"><h2>Withdrawals</h2><p>Request a withdrawal, wait 24 hours, then finalise it. A new request replaces the pending one and starts the wait again. Sellers can claim during that time, so you may receive less than you requested.</p><p>You can revoke an agent key in the dashboard. We stop accepting its vouchers at once; vouchers it already signed stay claimable in the contract for 24 hours.</p></section>
     <section id="contract"><h2>Contract</h2><table><tbody>
       <tr><td>Network</td><td>Elysium, chain ID 99901</td></tr>
-      <tr><td>Vault</td><td><code>0x998623e312a8ED971A21FB06d5eFe93AD975c923</code></td></tr>
+      <tr><td>Vault</td><td><a href="https://elysium.kinetiq.xyz/address/0x998623e312a8ED971A21FB06d5eFe93AD975c923" target="_blank" rel="noopener"><code>0x998623e312a8ED971A21FB06d5eFe93AD975c923</code></a></td></tr>
       <tr><td>USDC</td><td><code>0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</code></td></tr>
       <tr><td>Owner</td><td><code>0xF4932AB0A5b0C19DD75da1049194522974EE9A22</code> (2-of-2 Safe)</td></tr>
-      <tr><td>Fee</td><td>0.5%, at most 1%</td></tr></tbody></table>
+      <tr><td>Fee</td><td>0.5%, at most 1%</td></tr>
+      <tr><td>Source</td><td><a href="https://github.com/usenetquill/usenetquill_com/blob/main/contracts-dev/contracts/NetquillVault.sol" target="_blank" rel="noopener">NetquillVault.sol on GitHub</a></td></tr></tbody></table>
       <p>The owner can change the fee, fee recipient, withdrawal delay (1 hour to 30 days) and deposit caps, and can pause new deposits. It cannot move user funds.</p></section>
     <section id="vouchers"><h2>Voucher format</h2><div class="code"><div class="code-head"><span>EIP-712</span><button type="button" data-copy>Copy</button></div><pre>domain = { name: "Netquill", version: "1", chainId: 99901, verifyingContract: VAULT }
 Voucher(address payer, address recipient, uint256 cumulativeAmount)</pre></div>

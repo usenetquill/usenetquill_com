@@ -7,7 +7,7 @@
   /* ---------- site config: edit these when you have real accounts ---------- */
   const CONFIG = {
     social: {
-      github: '',   // e.g. 'https://github.com/your-org'
+      github: 'https://github.com/usenetquill/usenetquill_com',
       x: 'https://x.com/usenetquill',
       linkedin: ''  // e.g. 'https://www.linkedin.com/company/your-company'
     }

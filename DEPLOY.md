@@ -22,21 +22,9 @@ This VPS already runs Nginx for other sites, so **do not run `deploy/setup-ubunt
 The rest of this file describes setting up a fresh, empty VPS. Assumes an Ubuntu 22.04 or 24.04 VPS with root SSH access, at least 1 GB RAM.
 Commands marked **PC** run in PowerShell on your computer; **VPS** runs over SSH.
 
-## 1. Buy the domain
+## 1. Domain
 
-`netquill.com` and `netquill.dev` are already registered by someone else (checked 28 Nov 2026).
-These looked unregistered at the registries; your registrar shows the final price:
-
-| Domain | Why |
-|---|---|
-| **netquill.io** | Recommended. The usual choice for developer and infrastructure products. |
-| netquill.xyz | Cheap and very common in crypto. |
-| netquill.finance | Says "payments/finance" at a glance. |
-| getnetquill.com | If you want a .com. |
-
-Buy at a registrar with good DNS (Cloudflare Registrar, Porkbun or Namecheap). Turn on auto-renew
-and registrar lock. Consider also taking `netquill.xyz` and pointing it at the main domain so nobody
-copies the brand.
+Use a registrar with good DNS, and turn on auto-renew and registrar lock.
 
 ## 2. Point DNS at the VPS
 
