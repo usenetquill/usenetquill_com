@@ -389,7 +389,7 @@ route('POST', '/api/auth/signup', false, async (req, res, { body }) => {
   if (email.length > 120) return fail(res, 400, 'Enter a valid email address.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail(res, 400, 'Enter a valid email address.');
   if (pw.length < 8) return fail(res, 400, 'Password must be at least 8 characters.');
-  if (LIVE && body.terms !== 'yes') return fail(res, 400, 'Please confirm you are 18 or older and accept the terms.');
+  if (LIVE && body.terms !== 'yes') return fail(res, 400, 'Please accept the terms and privacy policy.');
   if (Object.values(db.users).some(u => u.email === email)) return fail(res, 409, 'An account with this email already exists.');
   hit(ipKey, HOUR);
   const salt = crypto.randomBytes(16).toString('hex');

@@ -34,7 +34,7 @@ window.NQ_CONTENT = {
   legal: {
     terms: ['Terms of Service', `<p>These terms apply to the Netquill website, dashboard, SDK and APIs at usenetquill.com. By creating an account or using the APIs, you agree to them.</p>
 <h2>Who we are</h2><p>Netquill is run by the team behind <a href="https://x.com/usenetquill" target="_blank" rel="noopener">@usenetquill</a> on X. You can reach us through the <a href="/contact">contact form</a> or on X.</p>
-<h2>Who can use it</h2><ul><li>You must be at least 18 years old.</li><li>You may not use Netquill if you are a sanctioned person or act for one, or if using it is illegal where you are.</li><li>You are responsible for complying with the laws that apply to you, including tax.</li></ul>
+<h2>Who can use it</h2><ul><li>You may not use Netquill if you are a sanctioned person or act for one, or if using it is illegal where you are.</li><li>You are responsible for complying with the laws that apply to you, including tax.</li></ul>
 <h2>What Netquill does</h2><p>Netquill runs software that checks signed vouchers and records them, and can submit settlement transactions to the vault contract on Elysium. Your money is held by that contract, not by us. We cannot move it, freeze it or give it back to you. Only you can withdraw it, with your wallet.</p>
 <h2>Risk</h2><p>The vault contract is new and has not been audited. You could lose everything you deposit. Blockchain transactions cannot be reversed. Do not deposit more than you can afford to lose.</p>
 <h2>Your keys</h2><p>You are responsible for your wallet, password and agent keys. Anything signed with your keys is treated as authorised by you. We cannot recover a lost key, and passwords cannot be reset yet.</p>
