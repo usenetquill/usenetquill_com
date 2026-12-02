@@ -18,3 +18,5 @@ Run locally: `npm install`, then `node server.js` (http://localhost:5173). Witho
 
 See [DEPLOY.md](DEPLOY.md) for the server and [MAINNET.md](MAINNET.md) for the live network.
 Contact messages: `bash /opt/netquill/app/deploy/messages.sh` on the VPS.
+
+License: MIT, see [LICENSE](LICENSE). This covers the code only, not the Netquill name or logo.
