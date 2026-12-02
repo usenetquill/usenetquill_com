@@ -1,0 +1,30 @@
+{
+  "name": "netquill-contracts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Netquill vault contracts for Robinhood Chain and Elysium",
+  "scripts": {
+    "build": "hardhat compile",
+    "test": "hardhat test",
+    "node": "hardhat node --port 8546",
+    "deploy:local": "hardhat run scripts/deploy.js --network localhost",
+    "deploy:testnet": "hardhat run scripts/deploy.js --network robinhoodTestnet",
+    "deploy:mainnet": "hardhat run scripts/deploy.js --network robinhood",
+    "node:elysium": "node scripts/node-elysium.js",
+    "deploy:local-elysium": "hardhat run scripts/deploy.js --network localElysium",
+    "deploy:elysium-testnet": "hardhat run scripts/deploy.js --network elysiumTestnet",
+    "deploy:elysium": "hardhat run scripts/deploy.js --network elysium",
+    "preflight:elysium": "hardhat run scripts/preflight.js --network elysium",
+    "preflight:robinhood": "hardhat run scripts/preflight.js --network robinhood",
+    "safe:elysium": "hardhat run scripts/create-safe.js --network elysium",
+    "fork:elysium": "node scripts/fork-elysium.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^6.1.2",
+    "dotenv": "^16.6.1",
+    "hardhat": "^2.30.0"
+  },
+  "dependencies": {
+    "@openzeppelin/contracts": "^5.6.1"
+  }
+}

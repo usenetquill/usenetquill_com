@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documentation | Netquill</title>
+<meta name="description" content="Risks, guides and reference for Netquill on Elysium." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script>try{if(localStorage.getItem('nq-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body data-bg="quiet">
+<main class="page" style="padding-top:110px">
+<div class="wrap">
+<div class="docs">
+  <nav class="docs-nav" aria-label="Documentation">
+    <input class="input" id="docSearch" type="search" placeholder="Search docs" aria-label="Search docs">
+    <p class="muted" id="docNone" style="font-size:13px;display:none;padding:4px 10px">No matches.</p>
+    <h6>Start</h6>
+    <a href="#introduction">Introduction</a>
+    <a href="#risks">Risks</a>
+    <a href="#quickstart">Quickstart</a>
+    <h6>Guides</h6>
+    <a href="#buyers">Paying</a>
+    <a href="#sellers">Selling</a>
+    <a href="#settlement">Settlement</a>
+    <a href="#withdrawals">Withdrawals</a>
+    <h6>Reference</h6>
+    <a href="#contract">Contract</a>
+    <a href="#vouchers">Voucher format</a>
+    <a href="#sdk">SDK</a>
+    <a href="#api">HTTP API</a>
+    <a href="#errors">Errors</a>
+  </nav>
+
+  <article class="prose" id="docBody">
+    <section id="introduction"><p class="crumbs">Documentation</p>
+      <h1 style="font-size:40px;font-weight:400;letter-spacing:-.03em;color:var(--fg);line-height:1.1">Netquill developer docs</h1>
+      <p>Netquill lets an agent pay for API requests with signed vouchers backed by USDC in a vault contract. Payments are settled on-chain later, in batches.</p>
+      <p>Server status: <span id="chainStatus" class="mono">checking…</span></p></section>
+    <section id="risks"><h2>Risks</h2><ul>
+      <li>The vault contract has <b>not been audited</b>. A bug could lose the money in it.</li>
+      <li>Deposits are capped at 1,000 USDC per account and 20,000 USDC in total.</li>
+      <li>Collateral earns no interest.</li>
+      <li>The contract pays only from collateral that is still there. If a payer's vouchers add up to more than that, whoever settles first is paid first.</li>
+      <li>Our server checks collateral and settles automatically (from 0.01 USDC per seller) when a payer starts a withdrawal or revokes a key. If it is offline, that does not happen.</li></ul></section>
+    <section id="quickstart"><h2>Quickstart</h2><ol>
+      <li><a href="/app#signup">Create an account</a> and open the On-chain tab.</li>
+      <li>Connect and link your wallet.</li><li>Deposit a small amount of USDC. You need HYPE for gas.</li>
+      <li>Authorise the agent key created in your browser.</li><li>Choose one of <a href="/apis">our APIs</a>, pay, then settle.</li></ol></section>
+    <section id="buyers"><h2>Paying</h2><p>The SDK is one file, <a href="/js/sdk.js">/js/sdk.js</a>. It runs in browsers and in Node 18+. Create the agent’s key where the agent runs, then authorise its <b>address</b> in the dashboard under “Use another agent key”.</p>
+      <div class="code"><div class="code-head"><span>Node</span><button type="button" data-copy>Copy</button></div><pre>npm install ethers
+curl -o netquill.cjs https://usenetquill.com/js/sdk.js</pre></div>
+      <div class="code"><div class="code-head"><span>agent.cjs</span><button type="button" data-copy>Copy</button></div><pre>const { ethers } = require("ethers");
+const Netquill = require("./netquill.cjs");
+
+(async () => {
+  const client = new Netquill.EvmClient({
+    payer: "0x…",                // the wallet with collateral
+    agent: new ethers.Wallet(process.env.AGENT_KEY),
+    network: "eip155:99901",
+    server: "https://usenetquill.com",
+    maxPrice: "0.01"             // never pay more per request
+  });
+  const res = await client.fetch("/x402/gas");
+  console.log(res.status, await res.json());
+})();</pre></div>
+      <p>An agent key can spend all of your available collateral, so deposit only what that agent may spend.</p></section>
+    <section id="sellers"><h2>Selling</h2><p>Every account has an endpoint at <code>/x402/u-&lt;account id&gt;</code>. Link a wallet and set a price in the dashboard. Add the https address of your own API there. After a buyer pays, our server calls it with the buyer’s query parameters and passes the JSON or text back.</p><ul><li>We send a secret header, <code>X-Netquill-Key</code>. Refuse requests without it, or anyone can use your API for free.</li><li>If your API fails, redirects, takes over 10 seconds or returns more than 512 KB, the buyer is not charged. Your API was still called.</li><li>Only GET requests are supported.</li></ul></section>
+    <section id="settlement"><h2>Settlement</h2><p><code>claim</code> pays a seller from a payer's collateral. <code>settlePair</code> cancels debts in both directions and pays the difference. Anyone with the vouchers can call them, and you can download yours from the dashboard. The seller receives the amount minus a 0.5% fee.</p><p>From the dashboard, our operator pays the gas when the net amount with a counterparty is 0.5 USDC or more. Smaller amounts can be settled from your own wallet. When a payer starts a withdrawal or revokes a key, we settle automatically what they owe each seller, from 0.01 USDC.</p></section>
+    <section id="withdrawals"><h2>Withdrawals</h2><p>Request a withdrawal, wait 24 hours, then finalise it. A new request replaces the pending one and starts the wait again. Sellers can claim during that time, so you may receive less than you requested.</p><p>You can revoke an agent key in the dashboard. We stop accepting its vouchers at once; vouchers it already signed stay claimable in the contract for 24 hours.</p></section>
+    <section id="contract"><h2>Contract</h2><table><tbody>
+      <tr><td>Network</td><td>Elysium, chain ID 99901</td></tr>
+      <tr><td>Vault</td><td><code>0x998623e312a8ED971A21FB06d5eFe93AD975c923</code></td></tr>
+      <tr><td>USDC</td><td><code>0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65</code></td></tr>
+      <tr><td>Owner</td><td><code>0xF4932AB0A5b0C19DD75da1049194522974EE9A22</code> (2-of-2 Safe)</td></tr>
+      <tr><td>Fee</td><td>0.5%, at most 1%</td></tr></tbody></table>
+      <p>The owner can change the fee, fee recipient, withdrawal delay (1 hour to 30 days) and deposit caps, and can pause new deposits. It cannot move user funds.</p></section>
+    <section id="vouchers"><h2>Voucher format</h2><div class="code"><div class="code-head"><span>EIP-712</span><button type="button" data-copy>Copy</button></div><pre>domain = { name: "Netquill", version: "1", chainId: 99901, verifyingContract: VAULT }
+Voucher(address payer, address recipient, uint256 cumulativeAmount)</pre></div>
+      <p><code>cumulativeAmount</code> is the total owed to that seller so far, in USDC base units (6 decimals). Send it as <code>X-PAYMENT</code>: base64 of <code>{ scheme: "netquill-evm", network, voucher, signature }</code>.</p></section>
+    <section id="sdk"><h2>SDK</h2><p>One file, <a href="/js/sdk.js">/js/sdk.js</a>. You pass it an ethers v6 wallet for the agent.</p><table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody>
+      <tr><td><code>new Netquill.EvmClient({ payer, agent, network, server, maxPrice, onEvent })</code></td><td><code>payer</code>: wallet address. <code>agent</code>: an ethers Wallet authorised for it. <code>network</code>: <code>eip155:99901</code>. <code>server</code>: <code>https://usenetquill.com</code>; the client pays only this server. <code>maxPrice</code>: the most you pay per request, default 0.05 USDC. <code>onEvent</code>: optional progress callback.</td></tr>
+      <tr><td><code>client.fetch(url)</code></td><td>Calls the URL, pays if it answers 402, and returns the response. Throws without signing if the price is above <code>maxPrice</code>. If the connection drops after the voucher is sent, the error has <code>unconfirmed: true</code>: check your positions first.</td></tr></tbody></table><p>It is not published on npm yet.</p></section>
+    <section id="api"><h2>HTTP API</h2><p>The public endpoints can be called from any website. Those marked “session” need a signed-in dashboard session.</p>
+      <div class="endpoint"><span class="method get">GET</span>/x402/u-:id</div><p>A seller’s endpoint. 402 with the price, or 200 when paid.</p>
+      <div class="endpoint"><span class="method get">GET</span>/x402/gas · /x402/address?address= · /x402/token?address= · /x402/tx?hash=</div><p>Netquill’s own APIs. Not charged if the request is invalid or the lookup fails.</p>
+      <div class="endpoint"><span class="method get">GET</span>/api/services</div><p>Our APIs and prices.</p>
+      <div class="endpoint"><span class="method get">GET</span>/api/chain/config</div><p>Network, vault and token.</p>
+      <div class="endpoint"><span class="method get">GET</span>/api/chain/state?payer=&amp;recipient=</div><p>Latest cumulative amount.</p>
+      <div class="endpoint"><span class="method get">GET</span>/api/chain/account?address=</div><p>Collateral, pending withdrawal and limits.</p>
+      <div class="endpoint"><span class="method get">GET</span>/api/chain/positions <span class="muted">session</span></div><p>Your vouchers and settlements.</p>
+      <div class="endpoint"><span class="method post">POST</span>/api/chain/settle <span class="muted">session</span></div><p>Settles net amounts of 0.5 USDC or more per counterparty. Once a minute.</p></section>
+    <section id="errors"><h2>Errors</h2><table><thead><tr><th>Status</th><th>Meaning</th></tr></thead><tbody>
+      <tr><td>400</td><td>Malformed request or unsupported scheme.</td></tr><tr><td>401</td><td>Invalid signature, or an unauthorised or revoked key.</td></tr>
+      <tr><td>402</td><td>Payment needed, or not enough collateral.</td></tr><tr><td>403</td><td>Wrong account password.</td></tr><tr><td>404</td><td>Unknown endpoint, or the seller has no API on sale.</td></tr><tr><td>409</td><td>Stale voucher: read the total again and sign a new one.</td></tr><tr><td>429</td><td>Too many requests.</td></tr><tr><td>502</td><td>The API behind the endpoint failed. Not charged.</td></tr><tr><td>503</td><td>The network is busy. Try again in a moment.</td></tr></tbody></table></section>
+  </article>
+
+</div>
+</div>
+</main>
+<script src="/js/core.js"></script>
+<script>
+(() => {
+  const { $, $$ } = window.NQ;
+  // fill in this server's address in examples
+  $$('[data-origin]').forEach(el => el.textContent = el.textContent.replace('{origin}', location.origin));
+  // highlight the visible section
+  const sections = $$('#docBody section');
+  const links = $$('.docs-nav a');
+  function setActive(id) {
+    links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  }
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && setActive(e.target.id)), { rootMargin: '-20% 0px -70% 0px' });
+  sections.forEach(s => io.observe(s));
+  setActive((location.hash || '#introduction').slice(1).split('-')[0] || 'introduction');
+  // search: filters sections and nav links
+  $('#docSearch').addEventListener('input', e => {
+    const q = e.target.value.trim().toLowerCase();
+    let any = false;
+    sections.forEach(s => {
+      const hit = !q || s.textContent.toLowerCase().includes(q);
+      s.style.display = hit ? '' : 'none';
+      const link = links.find(a => a.getAttribute('href') === '#' + s.id);
+      if (link) link.style.display = hit ? '' : 'none';
+      any = any || hit;
+    });
+    $('#docNone').style.display = any ? 'none' : '';
+  });
+  fetch('/api/chain/config').then(r => r.json()).then(c => { const n = c.networks && c.networks[0]; document.getElementById('chainStatus').textContent = c.enabled && n ? `connected to ${n.network} (chain ${n.chainId})` : 'demo with simulated money, not connected to the vault'; }).catch(() => { document.getElementById('chainStatus').textContent = 'unavailable'; });
+  if (location.hash) setTimeout(() => { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }, 50);
+})();
+</script>
+</body>
+</html>

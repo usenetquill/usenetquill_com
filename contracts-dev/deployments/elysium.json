@@ -1,0 +1,19 @@
+{
+  "network": "elysium",
+  "chainId": 99901,
+  "rpcUrl": "https://rpc.elysium.kinetiq.xyz",
+  "nativeSymbol": "HYPE",
+  "vault": "0x998623e312a8ED971A21FB06d5eFe93AD975c923",
+  "token": "0xb47c4C8F73F009CC0C0d3f92B388d13E293F0B65",
+  "tokenSymbol": "USDC",
+  "tokenDecimals": 6,
+  "mockToken": false,
+  "owner": "0xF4932AB0A5b0C19DD75da1049194522974EE9A22",
+  "feeRecipient": "0xF4932AB0A5b0C19DD75da1049194522974EE9A22",
+  "feeBps": 50,
+  "withdrawalDelay": 86400,
+  "maxPerAccount": "1000000000",
+  "maxTotal": "20000000000",
+  "deployBlock": 14273608,
+  "deployedAt": "2026-12-01T05:14:18.066Z"
+}

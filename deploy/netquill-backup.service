@@ -1,0 +1,10 @@
+[Unit]
+Description=Netquill data backup
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/netquill/app/deploy/backup.sh
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/backups
+NoNewPrivileges=true

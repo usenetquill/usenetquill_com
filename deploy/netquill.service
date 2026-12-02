@@ -1,0 +1,28 @@
+[Unit]
+Description=Netquill (usenetquill.com)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netquill
+Group=netquill
+WorkingDirectory=/opt/netquill/app
+ExecStart=/usr/bin/node server.js
+Environment=NODE_ENV=production
+Restart=always
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+ReadWritePaths=/opt/netquill/app/data
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

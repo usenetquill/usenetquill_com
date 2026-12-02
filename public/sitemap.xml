@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://netquill.example/</loc></url>
+  <url><loc>https://netquill.example/pricing</loc></url>
+  <url><loc>https://netquill.example/developers</loc></url>
+  <url><loc>https://netquill.example/docs</loc></url>
+  <url><loc>https://netquill.example/changelog</loc></url>
+  <url><loc>https://netquill.example/about</loc></url>
+  <url><loc>https://netquill.example/contact</loc></url>
+  <url><loc>https://netquill.example/status</loc></url>
+  <url><loc>https://netquill.example/solution</loc></url>
+  <url><loc>https://netquill.example/legal?doc=terms</loc></url>
+  <url><loc>https://netquill.example/legal?doc=privacy</loc></url>
+  <url><loc>https://netquill.example/legal?doc=restricted</loc></url>
+  <url><loc>https://netquill.example/solution?s=api-providers</loc></url>
+  <url><loc>https://netquill.example/solution?s=agent-builders</loc></url>
+  <url><loc>https://netquill.example/apis</loc></url>
+</urlset>

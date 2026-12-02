@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Netquill | Clearing &amp; Settlement Layer for Agent Payments</title>
+<meta name="description" content="AI agents pay for API requests with signed vouchers backed by USDC, and settle on-chain in batches." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<script>try{if(localStorage.getItem('nq-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<link rel="stylesheet" href="/css/styles.css" />
+<link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+
+<main>
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-inner">
+    <h1 class="hero-title reveal-hero">
+      <span class="line">The <span class="rotator" id="rotator"><span class="word is-active">settlement layer</span><span class="word">clearing layer</span><span class="word">payment network</span></span></span>
+      <span class="line">for AI agents</span>
+    </h1>
+    <p class="hero-sub reveal-hero" style="--d:.25s">Netquill lets AI agents pay for APIs without a transaction each time. Deposit USDC as collateral once, sign a voucher for each request, and settle on-chain in batches instead of paying gas every time.</p>
+    <div class="hero-cta reveal-hero" style="--d:.4s">
+      <a href="/docs#quickstart" class="btn btn-accent">Start building</a>
+      <a href="#how-it-works" class="btn btn-dark"><svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z" fill="currentColor"/></svg> See how it works</a>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true"><span></span></div>
+</section>
+
+<!-- ============ PAYMENTS DIAGRAM ============ -->
+<section class="sec diagram-sec" id="payments">
+  <div class="wrap">
+    <p class="eyebrow center reveal">Agent payments</p>
+    <h2 class="h2 center reveal">Pay per request,<br/>without a transaction per request</h2>
+
+    <div class="diagram reveal" id="diagram" tabindex="0" aria-label="Interactive payment flow, click to advance">
+      <div class="dg-tabs" role="tablist" aria-label="Payment flow">
+        <button class="dg-tab is-on" data-mode="raw" role="tab" aria-selected="true">Standard x402</button>
+        <button class="dg-tab" data-mode="vx" role="tab" aria-selected="false">x402 with Netquill</button>
+      </div>
+      <div class="dg-stage">
+        <div class="dg-lanes">
+          <div class="lane"><span>Agent</span></div>
+          <div class="lane"><span>API</span></div>
+          <div class="lane lane-core"><span>Netquill core</span></div>
+          <div class="lane"><span>Chain</span></div>
+        </div>
+        <div class="dg-rows" id="dgRows"></div>
+        <div class="dg-foot"><span>Click the diagram to continue</span><span id="dgCount">01 / 07</span></div>
+      </div>
+    </div>
+
+    <div class="dg-bottom">
+      <div class="dg-caption"><span class="dg-num" id="dgNum">01</span><p id="dgCap">The agent calls a paid API with a normal HTTP request.</p></div>
+      <div class="stats" id="stats">
+        <div class="stat"><div class="stat-v"><span class="old">55</span><i>&rarr;</i><span class="new">1</span></div><small>Example: payments settled in one transaction</small></div>
+        <div class="stat"><div class="stat-v"><span class="new">0</span></div><small>Gas paid per request</small></div>
+        <div class="stat"><div class="stat-v"><span class="new">0.5%</span></div><small>Fee on what settles</small></div>
+      </div>
+    </div>
+    <p class="live-stats" id="liveStats"></p>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section class="sec arch-sec" id="how-it-works">
+  <div class="wrap">
+    <p class="eyebrow center reveal">Architecture</p>
+    <h2 class="h2 center reveal">From deposit to settlement</h2>
+    <p class="lead center reveal">Your collateral sits in a smart contract and backs your payments. Netquill keeps track of who owes what and only writes the final balances on-chain.</p>
+
+    <div class="arch">
+      <div class="arch-steps">
+        <article class="arch-step" data-layer="2">
+          <p class="kicker"><b>01</b> · Deposit</p>
+          <h3>Deposit collateral</h3>
+          <p>Deposit USDC into the vault contract once. It backs your payments and does not earn interest.</p>
+        </article>
+        <article class="arch-step" data-layer="0">
+          <p class="kicker"><b>02</b> · Spend</p>
+          <h3>Pay for requests off-chain</h3>
+          <p>Each request is paid with a signed voucher sent over x402. Nothing goes on-chain, so there is no gas fee and no waiting for a block.</p>
+        </article>
+        <article class="arch-step" data-layer="1">
+          <p class="kicker"><b>03</b> · Net</p>
+          <h3>Net what both sides owe</h3>
+          <p>If two parties owe each other, the smaller debt is cancelled against the larger one, so only the difference is left.</p>
+        </article>
+        <article class="arch-step" data-layer="3">
+          <p class="kicker"><b>04</b> · Settle</p>
+          <h3>Settle the balance on-chain</h3>
+          <p>The vault pays the seller from the payer&rsquo;s collateral in one transaction, up to the collateral that is available.</p>
+        </article>
+      </div>
+      <div class="arch-visual">
+        <div class="stack" id="stack">
+          <div class="slab" data-i="0"></div>
+          <div class="slab" data-i="1"></div>
+          <div class="slab" data-i="2"></div>
+          <div class="slab" data-i="3"></div>
+        </div>
+        <ul class="stack-labels" id="stackLabels">
+          <li data-i="0"><b>x402</b><small>Payment protocol</small></li>
+          <li data-i="1"><b>Netquill</b><small>Vouchers &amp; clearing</small></li>
+          <li data-i="2"><b>Collateral</b><small>USDC in the vault</small></li>
+          <li data-i="3"><b>Settlement</b><small>Net positions, on-chain</small></li>
+        </ul>
+      </div>
+    </div>
+    <p class="arch-note reveal">Uses the x402 402-and-retry flow, with its own payment scheme.</p>
+  </div>
+</section>
+
+<!-- ============ ECOSYSTEM ============ -->
+<section class="sec eco-sec">
+  <div class="wrap">
+    <div class="eco-card reveal">
+      <canvas id="silk2" class="eco-silk" aria-hidden="true"></canvas>
+      <div class="eco-head">
+        <p class="eyebrow center">Ecosystem</p>
+        <h2 class="h2 center">Built on infrastructure that already exists</h2>
+        <p class="lead center">We didn&rsquo;t build a new chain or a new payment protocol. Netquill uses x402 for payments, USDC for collateral and Elysium for settlement.</p>
+      </div>
+      <div class="eco-nodes">
+        <div class="eco-line"><span class="pulse"></span></div>
+        <div class="node"><div class="node-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><p><b>x402</b> <span>Payment protocol</span></p></div>
+        <div class="node is-mid"><div class="node-ic"><svg viewBox="0 0 24 24"><path d="M12 21V11M12 11c0-4 3-6 7-6 0 4-3 6-7 6zM12 14c0-3-2.5-5-6-5 0 3.5 2.5 5 6 5z"/><path d="M8 21h8"/></svg></div><p><b>USDC</b> <span>Collateral</span></p></div>
+        <div class="node"><div class="node-ic"><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><p><b>Elysium</b> <span>Settlement layer</span></p></div>
+      </div>
+    </div>
+    <div class="eco-feats">
+      <div class="feat reveal"><div class="feat-ic"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><div><h4>Non-custodial</h4><p>Funds stay in the vault contract. We never hold them.</p></div></div>
+      <div class="feat reveal" style="--d:.08s"><div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></div><div><h4>Not audited yet</h4><p>Deposits are capped at 1,000 USDC per account and 20,000 USDC in total.</p></div></div>
+      <div class="feat reveal" style="--d:.16s"><div class="feat-ic"><svg viewBox="0 0 24 24"><path d="M12 3l3 7h-6z"/><path d="M9 10l-2 9 5-3 5 3-2-9"/></svg></div><div><h4>Deployed on Elysium</h4><p>The vault contract went live on 1 December 2026.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CUSTOMERS ============ -->
+<section class="sec cust-sec">
+  <svg class="rays" id="rays" viewBox="0 0 800 260" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg>
+  <div class="wrap">
+    <p class="eyebrow center reveal">Get started</p>
+    <h2 class="h2 center reveal">Try it with a small amount</h2>
+    <p class="lead center reveal">Netquill is new. Read the docs first, and only deposit what you can afford to lose.</p>
+    <div class="cust-cta reveal">
+      <a href="/app#signup" class="btn btn-light">Get started <span aria-hidden="true">&rarr;</span></a>
+      <a href="/docs" class="btn btn-dark"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg> Read the docs</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec faq-sec" id="faq">
+  <div class="wrap">
+    <p class="eyebrow reveal">FAQ</p>
+    <h2 class="h2 big reveal">Common questions</h2>
+    <div class="faq" id="faqList"></div>
+    <p class="faq-more">Have another question? <a href="/contact">Send us a message</a></p>
+  </div>
+</section>
+</main>
+
+
+
+<script src="/js/core.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>
