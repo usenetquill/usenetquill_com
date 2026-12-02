@@ -8,7 +8,7 @@
   const CONFIG = {
     social: {
       github: '',   // e.g. 'https://github.com/your-org'
-      x: '',        // e.g. 'https://x.com/your-handle'
+      x: 'https://x.com/usenetquill',
       linkedin: ''  // e.g. 'https://www.linkedin.com/company/your-company'
     }
   };
@@ -71,7 +71,7 @@
     `<a href="/contact" aria-label="Contact us" title="Contact us"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>`,
     CONFIG.social.github && `<a href="${CONFIG.social.github}" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>`,
     CONFIG.social.linkedin && `<a href="${CONFIG.social.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 0 0-4 0"/></svg></a>`,
-    CONFIG.social.x && `<a href="${CONFIG.social.x}" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4L4 20"/></svg></a>`
+    CONFIG.social.x && `<a href="${CONFIG.social.x}" target="_blank" rel="noopener" aria-label="Netquill on X" title="Netquill on X"><svg viewBox="0 0 24 24"><path d="M4 4h4.5L20 20h-4.5z"/><path d="M4 20l6.6-7.3M20 4l-6.4 7"/></svg></a>`
   ].filter(Boolean).join('');
 
   const footer = `

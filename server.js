@@ -208,7 +208,7 @@ function withMeta(html, page) {
   const title = (/<title>(.*?)<\/title>/.exec(html) || [])[1] || 'Netquill', desc = (/name="description" content="([^"]*)"/.exec(html) || [])[1] || '';
   const link = PUBLIC_URL + (page === 'index' ? '/' : '/' + page);
   const tags = [`<meta property="og:type" content="website" />`, `<meta property="og:site_name" content="Netquill" />`, `<meta property="og:title" content="${title}" />`, `<meta property="og:description" content="${desc}" />`,
-    `<meta property="og:image" content="${PUBLIC_URL}/og.png" />`, `<meta name="twitter:card" content="summary_large_image" />`];
+    `<meta property="og:image" content="${PUBLIC_URL}/og.png" />`, `<meta name="twitter:card" content="summary_large_image" />`, `<meta name="twitter:site" content="@usenetquill" />`];
   // these show a different document per query string, so they have no single address
   if (!['solution', 'legal', '404'].includes(page)) tags.push(`<meta property="og:url" content="${link}" />`, `<link rel="canonical" href="${link}" />`);
   if (page === 'app' || page === '404') tags.push('<meta name="robots" content="noindex" />');

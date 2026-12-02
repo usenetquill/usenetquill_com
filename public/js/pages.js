@@ -127,6 +127,7 @@
           </form>
           <div class="grid">
             <div class="card"><h3>Support</h3><p>Integration help and bug reports. Check the <a href="/docs" style="text-decoration:underline">docs</a> and <a href="/status" style="text-decoration:underline">status page</a> first.</p></div>
+            <div class="card"><h3>News</h3><p>Updates and announcements on X: <a href="https://x.com/usenetquill" target="_blank" rel="noopener" style="text-decoration:underline">@usenetquill</a>.</p></div>
             <div class="card"><h3>Security</h3><p>Found a vulnerability? Choose "Security report". Please do not include private keys.</p></div>
           </div>
         </div>`);

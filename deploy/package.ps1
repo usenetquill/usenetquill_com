@@ -15,6 +15,8 @@ if (-not (Test-Path $tar)) { $tar = 'tar' }
 & $tar -czf $name `
   --exclude=node_modules `
   --exclude=.env `
+  --exclude=.git `
+  --exclude=deploy/vps.local.ps1 `
   --exclude=./data `
   --exclude=$name `
   --exclude=contracts-dev/artifacts `
