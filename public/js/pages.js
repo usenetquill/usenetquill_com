@@ -108,7 +108,7 @@
       const doc = C.legal[qs.get('doc')] ? qs.get('doc') : 'terms';
       const d = C.legal[doc];
       setTitle(d[0]);
-      return wrap(`<section class="page-hero"><p class="eyebrow">Legal</p><h1>${d[0]}</h1><p class="muted mono" style="font-size:12px">Last updated 1 December 2026</p><div class="actions">${Object.entries(C.legal).map(([k, v]) => `<a class="btn ${k === doc ? 'btn-light' : 'btn-ghost'}" href="/legal?doc=${k}">${v[0]}</a>`).join('')}</div></section>
+      return wrap(`<section class="page-hero"><p class="eyebrow">Legal</p><h1>${d[0]}</h1><p class="muted mono" style="font-size:12px">Last updated 2 December 2026</p><div class="actions">${Object.entries(C.legal).map(([k, v]) => `<a class="btn ${k === doc ? 'btn-light' : 'btn-ghost'}" href="/legal?doc=${k}">${v[0]}</a>`).join('')}</div></section>
         <div class="prose">${d[1]}</div>`);
     },
 

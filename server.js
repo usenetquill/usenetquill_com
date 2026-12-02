@@ -389,11 +389,12 @@ route('POST', '/api/auth/signup', false, async (req, res, { body }) => {
   if (email.length > 120) return fail(res, 400, 'Enter a valid email address.');
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return fail(res, 400, 'Enter a valid email address.');
   if (pw.length < 8) return fail(res, 400, 'Password must be at least 8 characters.');
+  if (LIVE && body.terms !== 'yes') return fail(res, 400, 'Please confirm you are 18 or older and accept the terms.');
   if (Object.values(db.users).some(u => u.email === email)) return fail(res, 409, 'An account with this email already exists.');
   hit(ipKey, HOUR);
   const salt = crypto.randomBytes(16).toString('hex');
   const u = {
-    id: id('u'), email, name: name || 'Netquill user', salt, pass: hashPass(pw, salt), createdAt: now(),
+    id: id('u'), email, name: name || 'Netquill user', termsAcceptedAt: LIVE ? now() : null, salt, pass: hashPass(pw, salt), createdAt: now(),
     wallet: FAUCET_AMOUNT, collateral: 0, yieldEarned: 0, lastAccrual: now(), cycle: 1, keys: [], withdrawals: [],
     seller: { enabled: true, price: 0.003, name: '' }, lastFaucet: now()
   };

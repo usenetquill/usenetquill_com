@@ -42,6 +42,7 @@
             <div class="field"><label for="f-email">Email</label><input class="input" id="f-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
             <div class="field"><label for="f-pass">Password</label><input class="input" id="f-pass" name="password" type="password" autocomplete="${signup ? 'new-password' : 'current-password'}" required minlength="8" placeholder="At least 8 characters"></div>
             <p class="hint" style="margin:0">${signup ? 'Keep your password safe. It cannot be reset yet.' : 'Forgot it? Passwords cannot be reset yet. Your money stays reachable with your wallet.'}</p>
+            ${signup ? `<label style="display:flex;flex-wrap:nowrap;align-items:flex-start;gap:10px;font-size:14px;cursor:pointer"><input type="checkbox" name="terms" value="yes" required style="margin-top:3px;flex:none;width:auto"> <span>I am 18 or older and I accept the <a href="/legal?doc=terms" target="_blank" style="text-decoration:underline">terms</a> and <a href="/legal?doc=privacy" target="_blank" style="text-decoration:underline">privacy policy</a>.</span></label>` : ''}
             <p class="form-msg" id="authMsg" role="alert"></p>
             <button class="btn btn-accent" type="submit" style="justify-content:center">${signup ? 'Create account' : 'Sign in'}</button>
           </form>

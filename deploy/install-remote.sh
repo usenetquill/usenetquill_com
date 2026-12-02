@@ -8,7 +8,7 @@ sudo mkdir -p "$APP"
 if [ -d "$APP/data" ]; then
   sudo install -d -m 700 /opt/netquill/backups
   sudo tar -czf "/opt/netquill/backups/app-$(date +%F-%H%M%S).tar.gz" --exclude=node_modules --exclude=.env -C /opt/netquill app
-  sudo sh -c "ls -1t /opt/netquill/backups/app-*.tar.gz | tail -n +11 | xargs -r rm -f"
+  sudo sh -c "ls -1t /opt/netquill/backups/app-*.tar.gz | tail -n +11 | xargs -r rm -f; find /opt/netquill/backups -name 'app-*.tar.gz' -mtime +30 -delete"
 fi
 sudo rm -rf "$APP/public"
 sudo tar --no-same-owner -xzf /tmp/netquill-release.tar.gz -C "$APP" 2>/dev/null

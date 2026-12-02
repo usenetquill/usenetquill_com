@@ -3,6 +3,7 @@
 `NetquillVault` holds USDC collateral and pays out signed, cumulative EIP-712 vouchers.
 
 **Live on Elysium mainnet** (chain 99901): `0x998623e312a8ED971A21FB06d5eFe93AD975c923`, deployed 1 December 2026.
+Source verified on the [Elysium explorer](https://elysium.kinetiq.xyz/address/0x998623e312a8ED971A21FB06d5eFe93AD975c923?tab=contract).
 Not audited. Deposits are capped at 1,000 USDC per account and 20,000 USDC in total.
 
 The owner (a 2-of-2 Safe) can change the fee (at most 1%), the fee recipient, the withdrawal delay
